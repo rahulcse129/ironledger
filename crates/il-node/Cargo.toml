@@ -1,0 +1,32 @@
+[package]
+name = "il-node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Ironledger replicated server binary wiring Raft, LSM storage, node-to-node RPC, gRPC API, and Prometheus observability"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "ironledger-node"
+path = "src/main.rs"
+
+[dependencies]
+bytes.workspace = true
+clap.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+il-storage = { path = "../il-storage" }
+il-raft = { path = "../il-raft" }
+il-ledger = { path = "../il-ledger" }
+il-proto = { path = "../il-proto" }
+
+[dev-dependencies]
+tempfile = "3.13"
+il-client = { path = "../il-client" }

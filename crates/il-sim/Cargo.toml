@@ -1,0 +1,19 @@
+[package]
+name = "il-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Deterministic fault-injecting simulation harness for Ironledger (network partitions, torn writes, crash recovery, and invariant sweeps)"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+rand.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+il-storage = { path = "../il-storage" }
+il-raft = { path = "../il-raft" }
+il-ledger = { path = "../il-ledger" }

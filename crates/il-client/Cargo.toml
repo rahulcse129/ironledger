@@ -1,0 +1,18 @@
+[package]
+name = "il-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Typed Rust client SDK for Ironledger with automatic leader discovery, redirects, and idempotent retries"
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+il-ledger = { path = "../il-ledger" }
+il-proto = { path = "../il-proto" }

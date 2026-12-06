@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package ironledger.v1;
+
+// 128-bit unsigned integer represented as two 64-bit limbs (little-endian).
+message Uint128 {
+  uint64 lo = 1;
+  uint64 hi = 2;
+}
+
+enum TransferKindProto {
+  TRANSFER_KIND_SINGLE_PHASE = 0;
+  TRANSFER_KIND_PENDING = 1;
+  TRANSFER_KIND_POST_PENDING = 2;
+  TRANSFER_KIND_VOID_PENDING = 3;
+}
+
+enum TransferStateProto {
+  TRANSFER_STATE_POSTED = 0;
+  TRANSFER_STATE_PENDING = 1;
+  TRANSFER_STATE_VOIDED = 2;
+  TRANSFER_STATE_EXPIRED = 3;
+}
+
+message CreateAccountInput {
+  Uint128 id = 1;
+  uint32 ledger = 2;
+  uint32 flags = 3;
+  Uint128 user_data = 4;
+}
+
+message CreateAccountsRequest {
+  repeated CreateAccountInput accounts = 1;
+}
+
+message CreateAccountsResponse {
+  // Per-item AccountResult code serialized cleanly as string/enum code.
+  repeated uint32 results = 1;
+}
+
+message CreateTransferInput {
+  Uint128 id = 1;
+  Uint128 debit_account_id = 2;
+  Uint128 credit_account_id = 3;
+  Uint128 amount = 4;
+  uint32 ledger = 5;
+  TransferKindProto kind = 6;
+  uint64 timeout = 7;
+  Uint128 pending_id = 8;
+  bool has_post_amount = 9;
+  Uint128 post_amount = 10;
+  Uint128 user_data = 11;
+}
+
+message CreateTransfersRequest {
+  repeated CreateTransferInput transfers = 1;
+}
+
+message CreateTransfersResponse {
+  repeated uint32 results = 1;
+}
+
+message AccountProto {
+  Uint128 id = 1;
+  uint32 ledger = 2;
+  uint32 flags = 3;
+  Uint128 debits_pending = 4;
+  Uint128 debits_posted = 5;
+  Uint128 credits_pending = 6;
+  Uint128 credits_posted = 7;
+  uint64 created_at = 8;
+  Uint128 user_data = 9;
+}
+
+message TransferProto {
+  Uint128 id = 1;
+  Uint128 debit_account_id = 2;
+  Uint128 credit_account_id = 3;
+  Uint128 amount = 4;
+  Uint128 posted_amount = 5;
+  uint32 ledger = 6;
+  bool has_pending_id = 7;
+  Uint128 pending_id = 8;
+  TransferStateProto state = 9;
+  uint64 expires_at = 10;
+  uint64 timestamp = 11;
+  Uint128 user_data = 12;
+}
+
+message LookupAccountsRequest {
+  repeated Uint128 ids = 1;
+}
+
+message LookupAccountsResponse {
+  repeated AccountProto accounts = 1;
+}
+
+message LookupTransfersRequest {
+  repeated Uint128 ids = 1;
+}
+
+message LookupTransfersResponse {
+  repeated TransferProto transfers = 1;
+}
+
+message GetAccountTransfersRequest {
+  Uint128 account_id = 1;
+  bool has_cursor = 2;
+  uint64 cursor_timestamp = 3;
+  Uint128 cursor_transfer_id = 4;
+  uint32 limit = 5;
+}
+
+message GetAccountTransfersResponse {
+  repeated TransferProto transfers = 1;
+}
+
+message GetClusterStatusRequest {}
+
+message GetClusterStatusResponse {
+  uint64 node_id = 1;
+  string role = 2;
+  uint64 current_term = 3;
+  uint64 leader_id = 4;
+  string leader_grpc_addr = 5;
+  uint64 commit_index = 6;
+  uint64 last_applied = 7;
+  uint64 account_count = 8;
+  uint64 transfer_count = 9;
+}
+
+service Ironledger {
+  rpc CreateAccounts(CreateAccountsRequest) returns (CreateAccountsResponse);
+  rpc CreateTransfers(CreateTransfersRequest) returns (CreateTransfersResponse);
+  rpc LookupAccounts(LookupAccountsRequest) returns (LookupAccountsResponse);
+  rpc LookupTransfers(LookupTransfersRequest) returns (LookupTransfersResponse);
+  rpc GetAccountTransfers(GetAccountTransfersRequest) returns (GetAccountTransfersResponse);
+  rpc GetClusterStatus(GetClusterStatusRequest) returns (GetClusterStatusResponse);
+}

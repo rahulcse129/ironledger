@@ -1,0 +1,22 @@
+[package]
+name = "il-ledger"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Deterministic, double-entry ledger state machine with u128 integer arithmetic, idempotency, and two-phase transfers"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+serde.workspace = true
+bincode.workspace = true
+thiserror.workspace = true
+il-storage = { path = "../il-storage" }
+il-raft = { path = "../il-raft" }
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile = "3.13"

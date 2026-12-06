@@ -1,0 +1,27 @@
+[package]
+name = "il-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Crash-safe LSM-tree storage engine for Ironledger with WAL, SSTables, Bloom filters, and leveled compaction"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+crc32fast.workspace = true
+serde.workspace = true
+bincode.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+tempfile = "3.13"
+
+[[bench]]
+name = "storage_bench"
+harness = false

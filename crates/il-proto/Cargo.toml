@@ -1,0 +1,22 @@
+[package]
+name = "il-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Protobuf gRPC definitions, tonic codecs, and versioned binary node-to-node wire framing for Ironledger"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+crc32fast.workspace = true
+serde.workspace = true
+bincode.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+prost.workspace = true
+il-raft = { path = "../il-raft" }
+il-ledger = { path = "../il-ledger" }

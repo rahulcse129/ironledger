@@ -1,0 +1,92 @@
+services:
+  node1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: ironledger-node1
+    environment:
+      IRONLEDGER_NODE_ID: "1"
+      IRONLEDGER_PEERS: "1@node1:6001@http://node1:50051,2@node2:6001@http://node2:50051,3@node3:6001@http://node3:50051"
+      IRONLEDGER_GRPC_LISTEN: "0.0.0.0:50051"
+      IRONLEDGER_RAFT_LISTEN: "0.0.0.0:6001"
+      IRONLEDGER_HTTP_LISTEN: "0.0.0.0:9090"
+      IRONLEDGER_DATA_DIR: "/var/lib/ironledger"
+      IRONLEDGER_FSYNC: "every-write"
+      IRONLEDGER_JSON_LOGS: "true"
+    ports:
+      - "50051:50051"
+      - "9091:9090"
+    volumes:
+      - node1_data:/var/lib/ironledger
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9090/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  node2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: ironledger-node2
+    environment:
+      IRONLEDGER_NODE_ID: "2"
+      IRONLEDGER_PEERS: "1@node1:6001@http://node1:50051,2@node2:6001@http://node2:50051,3@node3:6001@http://node3:50051"
+      IRONLEDGER_GRPC_LISTEN: "0.0.0.0:50051"
+      IRONLEDGER_RAFT_LISTEN: "0.0.0.0:6001"
+      IRONLEDGER_HTTP_LISTEN: "0.0.0.0:9090"
+      IRONLEDGER_DATA_DIR: "/var/lib/ironledger"
+      IRONLEDGER_FSYNC: "every-write"
+      IRONLEDGER_JSON_LOGS: "true"
+    ports:
+      - "50052:50051"
+      - "9092:9090"
+    volumes:
+      - node2_data:/var/lib/ironledger
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9090/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  node3:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: ironledger-node3
+    environment:
+      IRONLEDGER_NODE_ID: "3"
+      IRONLEDGER_PEERS: "1@node1:6001@http://node1:50051,2@node2:6001@http://node2:50051,3@node3:6001@http://node3:50051"
+      IRONLEDGER_GRPC_LISTEN: "0.0.0.0:50051"
+      IRONLEDGER_RAFT_LISTEN: "0.0.0.0:6001"
+      IRONLEDGER_HTTP_LISTEN: "0.0.0.0:9090"
+      IRONLEDGER_DATA_DIR: "/var/lib/ironledger"
+      IRONLEDGER_FSYNC: "every-write"
+      IRONLEDGER_JSON_LOGS: "true"
+    ports:
+      - "50053:50051"
+      - "9093:9090"
+    volumes:
+      - node3_data:/var/lib/ironledger
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9090/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ironledger-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - node1
+      - node2
+      - node3
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:

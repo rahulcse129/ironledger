@@ -1,0 +1,17 @@
+[package]
+name = "il-raft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure, I/O-free Raft consensus state machine with Pre-Vote, snapshots, and ReadIndex"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
