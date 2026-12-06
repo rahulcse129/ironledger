@@ -24,6 +24,20 @@ Payments and financial systems require an accounting core that **never loses ack
 
 ---
 
+## Who Is Ironledger Useful For?
+
+| Audience | What They Gain From Ironledger |
+|---|---|
+| **Fintech, Payments & Core Banking Teams** | A clean reference & foundation for double-entry settlement, idempotent retries, two-phase `Pending`/`Post`/`Void` holds, and `u128` multi-currency accounting that enforces $\sum \text{debits} = \sum \text{credits}$ at the consensus layer. |
+| **Payment Service Developers (API Consumers)** | A typed Rust gRPC SDK (`il-client`) with automatic leader discovery, redirect handling (`x-ironledger-leader-addr`), and safe idempotency-key retries that never double-apply transfers. |
+| **Distributed Systems & Rust Engineers** | A readable, `unsafe`-free (`#![forbid(unsafe_code)]`) blueprint for building an LSM-tree storage engine, a pure I/O-free Raft core, and deterministic simulation testing (inspired by FoundationDB & TigerBeetle VOPR) from scratch. |
+| **Infrastructure & SRE Teams (AWS / Docker)** | A multi-node cluster runtime (`il-node`) with `/healthz`, `/readyz`, Prometheus `/metrics`, structured JSON logging for CloudWatch, and predictable `every-write` fsync behavior on AWS EBS `gp3`/`io2`. |
+| **Engineering Recruiters & Technical Reviewers** | Verifiable proof of correctness—10,000+ chaos simulation seeds, concrete ADRs, reproducible bug postmortems (`seed 10010`, `408`, `5000`), Criterion micro-benchmarks, and live AWS cluster numbers. |
+
+> **Scope note:** Ironledger is a systems/infrastructure ledger core and reference architecture, not a Turnkey regulated banking product (it does not include KYC, AML, or bank-rail connectors).
+
+---
+
 ## System Architecture
 
 <p align="center">
