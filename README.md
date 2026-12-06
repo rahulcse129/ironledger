@@ -45,6 +45,131 @@ Payments and financial systems require an accounting core that **never loses ack
 
 ---
 
+## UML Diagrams
+
+### 1. Core Domain & Trait Architecture (UML Class Diagram)
+
+```mermaid
+classDiagram
+    class StorageBackend {
+        <<trait>>
+        +open_read(name) Result~File~
+        +create_or_append(name) Result~File~
+        +write_new(name, data, sync) Result
+        +rename(from, to) Result
+        +sync_dir() Result
+    }
+    class LocalFsStorage {
+        -PathBuf root
+    }
+    class SimDisk {
+        -DiskFaultConfig faults
+        +crash()
+        +inject_bit_flip(name, offset) bool
+    }
+    StorageBackend <|.. LocalFsStorage : implements
+    StorageBackend <|.. SimDisk : implements
+
+    class LsmEngine~B~ {
+        -Manifest manifest
+        -MemTable memtable
+        -WalWriter wal
+        -BlockCache block_cache
+        +open(backend, config) Result
+        +put(key, value) Result
+        +get(key) Result~Option~
+        +write_batch(ops) Result
+        +flush() Result
+        +maybe_compact() Result
+    }
+    LsmEngine --> StorageBackend : uses
+    LsmEngine *-- WalWriter
+    LsmEngine *-- MemTable
+    LsmEngine *-- BlockCache
+    LsmEngine *-- SstableReader
+
+    class RaftCore {
+        -Role role
+        -HardState hard_state
+        -RaftLog log
+        -u64 commit_index
+        -u64 last_applied
+        +step(RaftInput) Vec~RaftAction~
+        +compact_log(SnapshotMeta)
+    }
+    RaftCore *-- RaftLog
+
+    class LedgerState {
+        -BTreeMap~u128, Account~ accounts
+        -BTreeMap~u128, Transfer~ transfers
+        +apply_command(idx, ts, cmd) LedgerCommandOutput
+        +verify_invariants() Result
+        +lookup_account(id) Option~Account~
+        +lookup_transfer(id) Option~Transfer~
+    }
+    LedgerState *-- Account
+    LedgerState *-- Transfer
+
+    class ReplicatedLedgerNode~B~ {
+        -LsmEngine~B~ storage
+        -RaftCore raft
+        -LedgerState ledger
+        -bool halted
+        +open(backend, raft_cfg, lsm_cfg, snap_int) Result
+        +propose(req_id, ts, cmd) Result~Vec~NodeEffect~~
+        +step(RaftInput) Result~Vec~NodeEffect~~
+    }
+    ReplicatedLedgerNode *-- LsmEngine
+    ReplicatedLedgerNode *-- RaftCore
+    ReplicatedLedgerNode *-- LedgerState
+
+    class IronledgerClient {
+        -ClientConfig config
+        +create_accounts(accounts) Result
+        +create_transfers(transfers) Result
+        +lookup_accounts(ids) Result
+        +get_account_transfers(id, cursor, limit) Result
+    }
+    class IronledgerServer~T~ {
+        -Arc~T~ inner
+    }
+    IronledgerClient --> IronledgerServer : gRPC / Protobuf
+    IronledgerServer --> ReplicatedLedgerNode : drives via Tokio actor
+```
+
+### 2. Transfer Commit & Linearizable `ReadIndex` Flow (UML Sequence Diagram)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as "il-client (SDK)"
+    participant F as "Follower Node"
+    participant L as "Leader Node"
+    participant S as "LsmEngine (WAL+LSM)"
+
+    C->>F: "CreateTransfers(batch, idempotency_ids)"
+    F-->>C: "FAILED_PRECONDITION (x-ironledger-leader-addr)"
+    C->>L: "CreateTransfers(batch, idempotency_ids)"
+    L->>L: "RaftCore::step(Propose, monotonic_ts)"
+    L->>S: "write_batch(AppendLog) + fsync BEFORE RPC"
+    S-->>L: "Durable OK"
+    L->>F: "AppendEntriesReq(prev_idx, entries, leader_commit)"
+    F->>S: "write_batch(AppendLog) + fsync BEFORE reply"
+    S-->>F: "Durable OK"
+    F-->>L: "AppendEntriesResp(success=true, match_index)"
+    L->>L: "Advance commit_index & LedgerState::apply_command"
+    L-->>C: "CreateTransfersResponse(Applied / IdempotentApplied)"
+
+    Note over C,F: "Linearizable Read via ReadIndex (No Clock Leases)"
+    C->>L: "LookupAccounts(ids)"
+    L->>F: "AppendEntriesReq(heartbeat_seq=N)"
+    F-->>L: "AppendEntriesResp(heartbeat_seq=N)"
+    L->>L: "ReadIndexReady -> query LedgerState"
+    L-->>C: "LookupAccountsResponse(accounts)"
+```
+
+---
+
 ## How Transfers Stay Safe Under Failure
 
 <p align="center">
