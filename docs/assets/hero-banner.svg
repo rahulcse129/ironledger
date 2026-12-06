@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Ironledger 3D Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#131c36"/>
+      <stop offset="100%" stop-color="#1c1532"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="50%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="midTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="baseTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="340" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Subtle isometric grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="150" y1="0" x2="150" y2="340"/>
+    <line x1="350" y1="0" x2="350" y2="340"/>
+    <line x1="550" y1="0" x2="550" y2="340"/>
+    <line x1="750" y1="0" x2="750" y2="340"/>
+    <line x1="950" y1="0" x2="950" y2="340"/>
+  </g>
+
+  <!-- Ambient glow behind 3D stack -->
+  <circle cx="215" cy="175" r="115" fill="#f97316" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="245" cy="195" r="95" fill="#38bdf8" opacity="0.12" filter="url(#glow)"/>
+
+  <!-- 3D Isometric Stacked Core Emblem (Left) -->
+  <g filter="url(#dropShadow)" transform="translate(215, 175)">
+    <!-- Bottom Slab: il-storage (Emerald) -->
+    <polygon points="0,34 95,-14 0,-62 -95,-14" fill="url(#baseTop)" opacity="0.95" transform="translate(0,48)"/>
+    <polygon points="-95,-14 0,34 0,62 -95,14" fill="#047857" transform="translate(0,48)"/>
+    <polygon points="0,34 95,-14 95,14 0,62" fill="#065f46" transform="translate(0,48)"/>
+    <text x="0" y="70" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" transform="skewY(-26) translate(-28,0)">LSM</text>
+
+    <!-- Middle Slab: il-raft (Sky Blue) -->
+    <polygon points="0,34 95,-14 0,-62 -95,-14" fill="url(#midTop)" opacity="0.96"/>
+    <polygon points="-95,-14 0,34 0,62 -95,14" fill="#0369a1"/>
+    <polygon points="0,34 95,-14 95,14 0,62" fill="#075985"/>
+
+    <!-- Top Slab: il-ledger (Rust Orange) -->
+    <polygon points="0,34 95,-14 0,-62 -95,-14" fill="url(#cubeTop)" opacity="0.98" transform="translate(0,-48)"/>
+    <polygon points="-95,-14 0,34 0,62 -95,14" fill="url(#cubeLeft)" transform="translate(0,-48)"/>
+    <polygon points="0,34 95,-14 95,14 0,62" fill="#9a3412" transform="translate(0,-48)"/>
+
+    <!-- Layer Labels -->
+    <text x="0" y="-60" text-anchor="middle" fill="#fff7ed" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1">LEDGER (u128)</text>
+    <text x="-47" y="31" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" transform="skewY(26)">RAFT CORE</text>
+    <text x="47" y="79" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" transform="skewY(-26)">WAL + SST</text>
+  </g>
+
+  <!-- Title & Tagline (Right) -->
+  <g transform="translate(365, 92)">
+    <rect x="0" y="-30" width="175" height="24" rx="12" fill="#1e293b" stroke="#f97316" stroke-width="1"/>
+    <text x="87" y="-14" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">RUST DISTRIBUTED ENGINE</text>
+
+    <text x="0" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="2">IRONLEDGER</text>
+    <rect x="0" y="48" width="460" height="4" rx="2" fill="url(#accentGrad)"/>
+
+    <text x="0" y="82" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">
+      Fault-tolerant, Raft-replicated double-entry ledger built from scratch in Rust.
+    </text>
+    <text x="0" y="108" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+      Custom Leveled LSM Storage  ·  Pure I/O-Free Raft Core  ·  10,000+ Seed Deterministic Simulator
+    </text>
+
+    <!-- Metric Pills -->
+    <g transform="translate(0, 134)">
+      <rect x="0" y="0" width="186" height="46" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+      <text x="14" y="20" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">10,000 / 10,000</text>
+      <text x="14" y="37" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Chaos Seeds · 0 Violations</text>
+
+      <rect x="200" y="0" width="192" height="46" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="214" y="20" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">9,245 tx/s Live</text>
+      <text x="214" y="37" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">AWS t4g.small · every-write fsync</text>
+
+      <rect x="406" y="0" width="184" height="46" rx="8" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>
+      <text x="420" y="20" fill="#fb923c" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">265.6k ops/s</text>
+      <text x="420" y="37" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Batched LSM · 144ns Bloom Miss</text>
+
+      <rect x="604" y="0" width="175" height="46" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+      <text x="618" y="20" fill="#c084fc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">0 unsafe blocks</text>
+      <text x="618" y="37" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">#![forbid(unsafe_code)] Core</text>
+    </g>
+  </g>
+</svg>

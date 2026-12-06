@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Ironledger 3D LSM Storage Engine">
+  <defs>
+    <linearGradient id="bgLsm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09111e"/>
+      <stop offset="100%" stop-color="#0f1d2e"/>
+    </linearGradient>
+    <linearGradient id="walTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="memTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="sstTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="metaTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <filter id="shLsm" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="440" rx="16" fill="url(#bgLsm)"/>
+
+  <text x="600" y="40" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="1">
+    IL-STORAGE: CRASH-SAFE LEVELED LSM-TREE PIPELINE
+  </text>
+  <text x="600" y="62" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    CRC32 Write-Ahead Log · Sorted BTreeMap MemTable · Bloom-Filtered SSTables · LRU BlockCache · Atomic MANIFEST
+  </text>
+
+  <!-- Step 1: WriteBatch Input -->
+  <g transform="translate(45, 165)">
+    <rect x="0" y="0" width="145" height="68" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="72" y="28" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">WriteBatch</text>
+    <text x="72" y="48" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Put / Delete Ops</text>
+  </g>
+
+  <path d="M 190,185 L 250,140" stroke="#fb923c" stroke-width="2.2" fill="none" marker-end="url(#arrO)"/>
+  <path d="M 190,212 L 250,260" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrB)"/>
+
+  <!-- 3D WAL Block (Top Left) -->
+  <g filter="url(#shLsm)" transform="translate(345, 130)">
+    <polygon points="0,-24 95,18 0,60 -95,18" fill="url(#walTop)"/>
+    <polygon points="-95,18 0,60 0,88 -95,46" fill="#c2410c"/>
+    <polygon points="0,60 95,18 95,46 0,88" fill="#9a3412"/>
+    <text x="0" y="13" text-anchor="middle" fill="#fff7ed" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">Append-Only WAL</text>
+    <text x="0" y="30" text-anchor="middle" fill="#ffedd5" font-family="Segoe UI, Arial, sans-serif" font-size="10">CRC32 + Torn-Tail Truncate</text>
+  </g>
+
+  <!-- 3D MemTable Block (Bottom Left) -->
+  <g filter="url(#shLsm)" transform="translate(345, 275)">
+    <polygon points="0,-24 95,18 0,60 -95,18" fill="url(#memTop)"/>
+    <polygon points="-95,18 0,60 0,88 -95,46" fill="#0369a1"/>
+    <polygon points="0,60 95,18 95,46 0,88" fill="#075985"/>
+    <text x="0" y="13" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">MemTable</text>
+    <text x="0" y="30" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="10">Sorted BTreeMap · Threshold Flush</text>
+  </g>
+
+  <!-- Flush Arrow -->
+  <path d="M 442,292 L 520,245" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#arrG)"/>
+  <text x="478" y="255" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Flush</text>
+
+  <!-- 3D L0 SSTables Stack -->
+  <g filter="url(#shLsm)" transform="translate(615, 215)">
+    <!-- Back table -->
+    <polygon points="0,-22 85,16 0,54 -85,16" fill="#059669" transform="translate(14,-24)"/>
+    <polygon points="-85,16 0,54 0,74 -85,36" fill="#047857" transform="translate(14,-24)"/>
+    <polygon points="0,54 85,16 85,36 0,74" fill="#065f46" transform="translate(14,-24)"/>
+    <!-- Front table -->
+    <polygon points="0,-22 85,16 0,54 -85,16" fill="url(#sstTop)"/>
+    <polygon points="-85,16 0,54 0,78 -85,40" fill="#047857"/>
+    <polygon points="0,54 85,16 85,40 0,78" fill="#065f46"/>
+    <text x="0" y="12" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">L0 SSTables</text>
+    <text x="0" y="29" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="10">Data + Index + Bloom + ILST</text>
+  </g>
+
+  <!-- Leveled Compaction Arrow -->
+  <path d="M 702,232 L 775,232" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#arrG)"/>
+  <text x="738" y="218" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Compact</text>
+
+  <!-- 3D L1..Ln Non-Overlapping Levels -->
+  <g filter="url(#shLsm)" transform="translate(885, 215)">
+    <polygon points="0,-26 110,20 0,66 -110,20" fill="#0d9488" transform="translate(0,48)"/>
+    <polygon points="-110,20 0,66 0,90 -110,44" fill="#0f766e" transform="translate(0,48)"/>
+    <polygon points="0,66 110,20 110,44 0,90" fill="#115e59" transform="translate(0,48)"/>
+
+    <polygon points="0,-26 110,20 0,66 -110,20" fill="url(#sstTop)"/>
+    <polygon points="-110,20 0,66 0,90 -110,44" fill="#047857"/>
+    <polygon points="0,66 110,20 110,44 0,90" fill="#065f46"/>
+    <text x="0" y="12" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">L1 .. Ln Levels</text>
+    <text x="0" y="29" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="10">Disjoint Sorted Key Ranges</text>
+    <text x="0" y="88" text-anchor="middle" fill="#ccfbf1" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">~1.1x Space Amp · Tombstone GC</text>
+  </g>
+
+  <!-- Atomic Manifest & LRU BlockCache (Top Right) -->
+  <g filter="url(#shLsm)" transform="translate(1080, 120)">
+    <rect x="-85" y="-28" width="170" height="58" rx="10" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">Atomic MANIFEST</text>
+    <text x="0" y="15" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10">tmp + fsync + rename</text>
+  </g>
+
+  <g filter="url(#shLsm)" transform="translate(1080, 290)">
+    <rect x="-85" y="-28" width="170" height="58" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">LRU BlockCache</text>
+    <text x="0" y="15" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10">4.48 µs Hit · 144 ns Miss</text>
+  </g>
+
+  <!-- Bottom Trait Bar -->
+  <rect x="60" y="380" width="1080" height="36" rx="8" fill="#0b1324" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="403" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">
+    StorageBackend Trait Boundary  →  Production: LocalFsStorage (Linux ext4/xfs on AWS EBS)   |   Simulator: SimDisk (Torn Writes, Crashes, Bit Flips)
+  </text>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Ironledger 3D System Architecture">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#11192e"/>
+    </linearGradient>
+    <linearGradient id="clientTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="leaderTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="followerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="simTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="storageTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="shadow3d" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" rx="16" fill="url(#canvasBg)"/>
+
+  <!-- Header -->
+  <text x="600" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1">
+    3D SYSTEM ARCHITECTURE: PURE-CORE, I/O-AT-THE-EDGES
+  </text>
+  <text x="600" y="65" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    Same deterministic Raft + Double-Entry Ledger core runs in both Production (il-node / AWS) and Simulation (il-sim)
+  </text>
+
+  <!-- TIER 1: Clients (Top Left & Center) -->
+  <g filter="url(#shadow3d)" transform="translate(270, 125)">
+    <polygon points="0,-24 120,24 0,72 -120,24" fill="url(#clientTop)"/>
+    <polygon points="-120,24 0,72 0,92 -120,44" fill="#1d4ed8"/>
+    <polygon points="0,72 120,24 120,44 0,92" fill="#1e40af"/>
+    <text x="0" y="20" text-anchor="middle" fill="#eff6ff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">il-client SDK</text>
+    <text x="0" y="38" text-anchor="middle" fill="#dbeafe" font-family="Segoe UI, Arial, sans-serif" font-size="11">Leader Discovery · Idempotent Retries</text>
+  </g>
+
+  <g filter="url(#shadow3d)" transform="translate(600, 125)">
+    <polygon points="0,-24 120,24 0,72 -120,24" fill="url(#clientTop)"/>
+    <polygon points="-120,24 0,72 0,92 -120,44" fill="#1d4ed8"/>
+    <polygon points="0,72 120,24 120,44 0,92" fill="#1e40af"/>
+    <text x="0" y="20" text-anchor="middle" fill="#eff6ff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">ironledger-cli</text>
+    <text x="0" y="38" text-anchor="middle" fill="#dbeafe" font-family="Segoe UI, Arial, sans-serif" font-size="11">Status · Transfers · Load Generator</text>
+  </g>
+
+  <!-- Client to Cluster Arrows -->
+  <path d="M 330,195 L 440,265" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 600,217 L 600,260" stroke="#fb923c" stroke-width="2.8" fill="none" marker-end="url(#arrowOrange)"/>
+  <rect x="370" y="218" width="190" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="465" y="233" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">gRPC / Protobuf (il-proto :50051)</text>
+
+  <!-- TIER 2: 3-Node Replicated Cluster Plane -->
+  <!-- Base isometric platform -->
+  <polygon points="600,240 1090,415 600,590 110,415" fill="#0f172a" stroke="#334155" stroke-width="1.5" opacity="0.85"/>
+
+  <!-- Node 1: Follower (Left) -->
+  <g filter="url(#shadow3d)" transform="translate(320, 395)">
+    <!-- Storage slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="url(#storageTop)" transform="translate(0,48)"/>
+    <polygon points="-90,18 0,56 0,74 -90,36" fill="#047857" transform="translate(0,48)"/>
+    <polygon points="0,56 90,18 90,36 0,74" fill="#065f46" transform="translate(0,48)"/>
+    <!-- Raft slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="url(#followerTop)" transform="translate(0,22)"/>
+    <polygon points="-90,18 0,56 0,72 -90,34" fill="#0369a1" transform="translate(0,22)"/>
+    <polygon points="0,56 90,18 90,34 0,72" fill="#075985" transform="translate(0,22)"/>
+    <!-- Node/Ledger top slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <polygon points="-90,18 0,56 0,70 -90,32" fill="#0f172a"/>
+    <polygon points="0,56 90,18 90,32 0,70" fill="#1e293b"/>
+    <text x="0" y="13" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">NODE 1 · FOLLOWER</text>
+    <text x="0" y="30" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10">Ledger + Raft + LSM</text>
+  </g>
+
+  <!-- Node 2: Leader (Center-Top) -->
+  <g filter="url(#shadow3d)" transform="translate(600, 330)">
+    <!-- Storage slab -->
+    <polygon points="0,-24 105,20 0,64 -105,20" fill="url(#storageTop)" transform="translate(0,52)"/>
+    <polygon points="-105,20 0,64 0,84 -105,40" fill="#047857" transform="translate(0,52)"/>
+    <polygon points="0,64 105,20 105,40 0,84" fill="#065f46" transform="translate(0,52)"/>
+    <!-- Raft slab -->
+    <polygon points="0,-24 105,20 0,64 -105,20" fill="url(#leaderTop)" transform="translate(0,24)"/>
+    <polygon points="-105,20 0,64 0,82 -105,38" fill="#c2410c" transform="translate(0,24)"/>
+    <polygon points="0,64 105,20 105,38 0,82" fill="#9a3412" transform="translate(0,24)"/>
+    <!-- Node/Ledger top slab -->
+    <polygon points="0,-24 105,20 0,64 -105,20" fill="#271710" stroke="#fb923c" stroke-width="2"/>
+    <polygon points="-105,20 0,64 0,78 -105,34" fill="#431407"/>
+    <polygon points="0,64 105,20 105,34 0,78" fill="#7c2d12"/>
+    <text x="0" y="14" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900">NODE 2 · LEADER</text>
+    <text x="0" y="32" text-anchor="middle" fill="#ffedd5" font-family="Segoe UI, Arial, sans-serif" font-size="10">Writes + ReadIndex Quorum</text>
+  </g>
+
+  <!-- Node 3: Follower (Right) -->
+  <g filter="url(#shadow3d)" transform="translate(880, 395)">
+    <!-- Storage slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="url(#storageTop)" transform="translate(0,48)"/>
+    <polygon points="-90,18 0,56 0,74 -90,36" fill="#047857" transform="translate(0,48)"/>
+    <polygon points="0,56 90,18 90,36 0,74" fill="#065f46" transform="translate(0,48)"/>
+    <!-- Raft slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="url(#followerTop)" transform="translate(0,22)"/>
+    <polygon points="-90,18 0,56 0,72 -90,34" fill="#0369a1" transform="translate(0,22)"/>
+    <polygon points="0,56 90,18 90,34 0,72" fill="#075985" transform="translate(0,22)"/>
+    <!-- Node/Ledger top slab -->
+    <polygon points="0,-20 90,18 0,56 -90,18" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <polygon points="-90,18 0,56 0,70 -90,32" fill="#0f172a"/>
+    <polygon points="0,56 90,18 90,32 0,70" fill="#1e293b"/>
+    <text x="0" y="13" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">NODE 3 · FOLLOWER</text>
+    <text x="0" y="30" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10">Ledger + Raft + LSM</text>
+  </g>
+
+  <!-- Raft TCP Replication Links -->
+  <path d="M 495,375 L 405,405" stroke="#fb923c" stroke-width="2.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 705,375 L 795,405" stroke="#fb923c" stroke-width="2.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 415,435 L 785,435" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+
+  <rect x="465" y="458" width="270" height="24" rx="6" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+  <text x="600" y="474" text-anchor="middle" fill="#fed7aa" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Binary Raft TCP · CRC32 + Versioned (:6001)</text>
+
+  <!-- TIER 3: Deterministic Simulation Harness (Right Card) & Observability (Left Card) -->
+  <g filter="url(#shadow3d)" transform="translate(960, 155)">
+    <polygon points="0,-24 145,26 0,76 -145,26" fill="url(#simTop)"/>
+    <polygon points="-145,26 0,76 0,104 -145,54" fill="#6b21a8"/>
+    <polygon points="0,76 145,26 145,54 0,104" fill="#581c87"/>
+    <text x="0" y="18" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">il-sim HARNESS</text>
+    <text x="0" y="36" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="11">SimDisk · FakeNet · 10k+ Seeds</text>
+  </g>
+  <path d="M 885,225 L 710,330" stroke="#c084fc" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowPurple)"/>
+  <text x="860" y="292" text-anchor="middle" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Drives Identical Core</text>
+
+  <!-- Prometheus / Observability Block (Bottom Center) -->
+  <g filter="url(#shadow3d)" transform="translate(600, 565)">
+    <rect x="-250" y="-26" width="500" height="58" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">
+      OBSERVABILITY &amp; OPS (:9090) · AWS MULTI-AZ / DOCKER COMPOSE
+    </text>
+    <text x="0" y="16" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+      /healthz · /readyz · Prometheus /metrics (latency histogram, lag, compactions) · Structured JSON Logs
+    </text>
+  </g>
+</svg>

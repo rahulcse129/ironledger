@@ -1,4 +1,21 @@
-# Storage Micro-Benchmarks (`il-storage`)
+# Benchmarks & Simulation Verification
+
+## 1. Live 3-Node AWS EC2 Cluster (`t4g.small`, Graviton2, 2 vCPU, 2 GiB RAM)
+
+Measured running 3 Dockerized `ironledger-node` containers (`deploy/docker-compose.yml`) with `IRONLEDGER_FSYNC=every-write` on `ap-south-1` Ubuntu ARM64 (`ironledger-cli load-gen --workers 4 --batch-size 50 --batches-per-worker 20`, 4,000 transfers committed across quorum):
+
+| Metric | Measured Value |
+|---|---:|
+| Total Committed Transfers | `4,000` (100% applied, 0 errors) |
+| Elapsed Time | `432.65 ms` |
+| Sustained Throughput | `9,245.3 tx/s` |
+| Batch Commit Latency `p50` | `20.74 ms` (`20,741 µs`) |
+| Batch Commit Latency `p95` | `29.55 ms` (`29,547 µs`) |
+| Batch Commit Latency `p99` | `30.72 ms` (`30,717 µs`) |
+
+---
+
+## 2. Storage Micro-Benchmarks (`il-storage`)
 
 Measured on Windows 11 (`x86_64-pc-windows-gnu`, `rustc 1.100.1`, Criterion 0.5.1, `FsyncPolicy::Never`, local NVMe/SSD temp directory):
 
@@ -9,7 +26,9 @@ Measured on Windows 11 (`x86_64-pc-windows-gnu`, `rustc 1.100.1`, Criterion 0.5.
 | `lsm_point_get_hit` | `4.48 µs` | — | Flushed SSTables + LRU block cache |
 | `lsm_point_get_miss_bloom` | `143.76 ns` | — | Rejected by per-SSTable Bloom filter |
 
-## Deterministic Simulation Verification (`il-sim`)
+---
+
+## 3. Deterministic Simulation Verification (`il-sim`)
 
 | Suite | Scope | Result | Duration |
 |---|---|---|---|

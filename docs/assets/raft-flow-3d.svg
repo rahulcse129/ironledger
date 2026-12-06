@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-label="Ironledger 3D Transfer Request and Consensus Flow">
+  <defs>
+    <linearGradient id="bgFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f1c"/>
+      <stop offset="100%" stop-color="#171530"/>
+    </linearGradient>
+    <linearGradient id="step1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="step2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="step3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="step4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="shFlow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="410" rx="16" fill="url(#bgFlow)"/>
+
+  <text x="600" y="40" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="1">
+    END-TO-END DETERMINISTIC TRANSFER PIPELINE
+  </text>
+  <text x="600" y="62" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    Zero double-spends · Durability before RPC response · Linearizable ReadIndex without clock leases
+  </text>
+
+  <!-- Card 1 -->
+  <g filter="url(#shFlow)" transform="translate(155, 195)">
+    <polygon points="0,-24 105,18 0,60 -105,18" fill="url(#step1)" transform="translate(0,-42)"/>
+    <polygon points="-105,18 0,60 0,88 -105,46" fill="#0369a1" transform="translate(0,-42)"/>
+    <polygon points="0,60 105,18 105,46 0,88" fill="#075985" transform="translate(0,-42)"/>
+    <text x="0" y="-30" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">1. SDK &amp; Redirect</text>
+    <rect x="-105" y="62" width="210" height="74" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="0" y="84" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Follower hints leader via</text>
+    <text x="0" y="101" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">x-ironledger-leader-addr</text>
+    <text x="0" y="120" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Preserves TransferId on retry</text>
+  </g>
+
+  <line x1="268" y1="175" x2="318" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrWhite)"/>
+
+  <!-- Card 2 -->
+  <g filter="url(#shFlow)" transform="translate(450, 195)">
+    <polygon points="0,-24 105,18 0,60 -105,18" fill="url(#step2)" transform="translate(0,-42)"/>
+    <polygon points="-105,18 0,60 0,88 -105,46" fill="#c2410c" transform="translate(0,-42)"/>
+    <polygon points="0,60 105,18 105,46 0,88" fill="#9a3412" transform="translate(0,-42)"/>
+    <text x="0" y="-30" text-anchor="middle" fill="#fff7ed" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">2. Leader Log Append</text>
+    <rect x="-105" y="62" width="210" height="74" rx="8" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+    <text x="0" y="84" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Stamps monotonic timestamp</text>
+    <text x="0" y="101" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">WAL fsync BEFORE RPC</text>
+    <text x="0" y="120" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Fail-stop halt on disk error</text>
+  </g>
+
+  <line x1="563" y1="175" x2="613" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrWhite)"/>
+
+  <!-- Card 3 -->
+  <g filter="url(#shFlow)" transform="translate(745, 195)">
+    <polygon points="0,-24 105,18 0,60 -105,18" fill="url(#step3)" transform="translate(0,-42)"/>
+    <polygon points="-105,18 0,60 0,88 -105,46" fill="#6b21a8" transform="translate(0,-42)"/>
+    <polygon points="0,60 105,18 105,46 0,88" fill="#581c87" transform="translate(0,-42)"/>
+    <text x="0" y="-30" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">3. Majority Commit</text>
+    <rect x="-105" y="62" width="210" height="74" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+    <text x="0" y="84" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">Pipelined AppendEntries</text>
+    <text x="0" y="101" text-anchor="middle" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Quorum WAL + Pre-Vote</text>
+    <text x="0" y="120" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Fast term rollback &amp; snapshots</text>
+  </g>
+
+  <line x1="858" y1="175" x2="908" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrWhite)"/>
+
+  <!-- Card 4 -->
+  <g filter="url(#shFlow)" transform="translate(1040, 195)">
+    <polygon points="0,-24 105,18 0,60 -105,18" fill="url(#step4)" transform="translate(0,-42)"/>
+    <polygon points="-105,18 0,60 0,88 -105,46" fill="#047857" transform="translate(0,-42)"/>
+    <polygon points="0,60 105,18 105,46 0,88" fill="#065f46" transform="translate(0,-42)"/>
+    <text x="0" y="-30" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">4. Deterministic Apply</text>
+    <rect x="-105" y="62" width="210" height="74" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+    <text x="0" y="84" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">u128 checked arithmetic</text>
+    <text x="0" y="101" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Σ Debits == Σ Credits</text>
+    <text x="0" y="120" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Idempotency + 2-Phase Expiry</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="60" y="352" width="1080" height="36" rx="8" fill="#0b1324" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="375" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">
+    Linearizable Reads (ReadIndex): Confirm leadership via heartbeat quorum round before serving LookupAccounts / LookupTransfers / History
+  </text>
+</svg>
